@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $k>2$",
+      "id": "exponent-range",
+      "lean_fragment": "∀ k : ℕ, 2 < k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$n=a_1^k+\\cdots+a_m^k$ for some $a_1,\\ldots,a_m\\in\\mathbb{Z}_{\\ge 0}$. Zero summands and repeated summands are allowed.",
+      "id": "nonnegative-summands",
+      "lean_fragment": "∃ v : Fin m → ℕ,\n    n = Finset.univ.sum (fun i : Fin m => v i ^ k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of distinct nonnegative integers $n\\le x$",
+      "id": "distinct-values",
+      "lean_fragment": "Set.ncard {n : ℕ | n ≤ x ∧ ∃ v : Fin m → ℕ,\n    n = Finset.univ.sum (fun i : Fin m => v i ^ k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, is $$\\lim_{x\\to\\infty}\\frac{f_{k,k}(x)}{x}=0$$ for every such $k$?",
+      "id": "zero-density",
+      "lean_fragment": "∀ ε : ℝ, 0 < ε →\n  ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n    (f k k x : ℝ) < ε * (x : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-946bff8d7038fc92374393f06e22298d8320c144",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts each representable integer once and expresses zero natural density by bounding that count by every positive fraction of the cutoff once the cutoff is large enough.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question. Edmund Landau settled the separate two-square case. Trevor D. Wooley proved a power-law lower bound for the number of integers representable as three cubes and described the heuristic for positive density.",
+      "motivation": "At the point where the number of terms equals the exponent, the question asks whether representable integers occupy a vanishing fraction of the positive integers.",
+      "statement": "For every integer $k>2$, does the set of integers representable as a sum of $k$ nonnegative $k$th powers have natural density zero? Equivalently, is $$\\lim_{x\\to\\infty}\\frac{f_{k,k}(x)}{x}=0$$ for every such $k$?",
+      "title": "Erdős and Graham’s zero-density question for sums with as many terms as the exponent"
+    },
+    "zh": {
+      "contribution": "形式化陈述对每个可表示的整数只计一次。零自然密度的条件是，给定任何正比例，只要截点充分大，计数就小于该比例与截点的乘积。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆提出了这一问题。埃德蒙德·兰道解决了两平方和的情形。特雷弗·伍利证明了三立方和计数的幂次下界，并阐述了支持正密度的启发式理由。",
+      "motivation": "当加项数等于幂指数时，本题问可表示的整数在正整数中的比例是否趋于零。",
+      "statement": "对每个整数 $k>2$，可表示为 $k$ 个非负 $k$ 次幂之和的整数集合是否具有零自然密度？等价地，对每个这样的 $k$，是否有 $$\\lim_{x\\to\\infty}\\frac{f_{k,k}(x)}{x}=0$$？",
+      "title": "埃尔德什与格雷厄姆关于加项数等于幂指数的幂和集合的零密度问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-202126-F1F4-DiagonalPowerSumSetsHaveZeroNaturalDensity",
+  "review_scope": {
+    "boundary_cases": "The least admissible exponent is three. The all-zero tuple contributes one value to the inclusive count. Taking the threshold at least one handles the cutoff zero. Removing zero from the count changes the numerator by one.",
+    "correspondence": {
+      "conclusion": "For each admissible exponent and positive real tolerance, the real-valued count is strictly less than the tolerance times the cutoff at every sufficiently large natural cutoff.",
+      "correspondence": "On the positive tail, dividing the bound by the cutoff gives the limit criterion because the count is nonnegative. Conversely, multiplying that criterion by the positive cutoff gives the target bound. The threshold may depend on the exponent and the tolerance.",
+      "definitions": "Page 45 defines the count of representable integers up to the cutoff. The target takes the cardinality of the bounded set whose members admit a vector of nonnegative bases.",
+      "hypotheses": "The exponent ranges over all integers above two. For each such exponent the number of terms equals the exponent, and the definition allows both zero and repeat bases.",
+      "reviewer": "site-review-JSBxqyoBAcHKtGiO2vWwx8-_HohkV5Y3x4u0qxZmadc",
+      "scope": "The target captures the diagonal zero-density question. The two lower-bound questions in the main text of Erdős Problems 323 concern different asymptotic assertions.",
+      "source_statement": "Erdős and Graham ask whether the diagonal count is little-o of the cutoff for exponents above two in Section 5, p. 46. The final commentary sentence of Erdős Problems 323 records the same question."
+    },
+    "dependencies": "The target uses Mathlib's finite sums, set cardinality, natural powers, and real arithmetic. The pinned Formal Conjectures file provides the corresponding little-o formulation.",
+    "domains": "The exponent, bases, represented values, and cutoffs are natural numbers. The target compares real casts of counts and cutoffs using a positive real tolerance.",
+    "nonvacuity": "Every natural threshold has arbitrarily large cutoffs above it. A disproof requires an admissible exponent and a positive tolerance for which arbitrarily large cutoffs violate the estimate.",
+    "preparer": "site-publication-946bff8d7038fc92374393f06e22298d8320c144",
+    "reviewer": "site-review-JSBxqyoBAcHKtGiO2vWwx8-_HohkV5Y3x4u0qxZmadc",
+    "source_sha256": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663",
+    "target_digest": "189cf417e4d7b356bfc1492355a451ee7620af421f034bb8847aa5d65a997aa8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 5, p. 46, opening sentence on the density of the set of diagonal power sums",
+    "path": "README.md",
+    "prior_credit": "Edmund Landau established the two-square asymptotic outside the range of this question. Trevor D. Wooley discusses the positive-density heuristic for three cubes and proves a lower bound with exponent below one.",
+    "revision": "946bff8d7038fc92374393f06e22298d8320c144",
+    "sha256": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663"
+  },
+  "source_digest": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663",
+  "sources": {
+    "README.md": {
+      "sha256": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet f : ℕ → ℕ → ℕ → ℕ := fun k m x =>\n  Set.ncard {n : ℕ | n ≤ x ∧ ∃ v : Fin m → ℕ,\n    n = Finset.univ.sum (fun i : Fin m => v i ^ k)};\n∀ k : ℕ, 2 < k → ∀ ε : ℝ, 0 < ε →\n  ∃ X : ℕ, ∀ x : ℕ, X ≤ x →\n    (f k k x : ℝ) < ε * (x : ℝ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "189cf417e4d7b356bfc1492355a451ee7620af421f034bb8847aa5d65a997aa8"
+  },
+  "target_id": "proposition"
+}
