@@ -9,5 +9,34 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-202126-F1F4-DiagonalPowerSumSetsHaveZeroNaturalDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k>2$, does the set of integers representable as a sum of $k$ nonnegative $k$th powers have natural density zero? Equivalently, is $$\\lim_{x\\to\\infty}\\frac{f_{k,k}(x)}{x}=0$$ for every such $k$?",
+          "title": "Erdős and Graham’s zero-density question for sums with as many terms as the exponent",
+          "value": "This question asks whether the proportion of representable integers tends to zero in the diagonal case."
+        },
+        "zh": {
+          "statement": "对每个整数 $k>2$，可表示为 $k$ 个非负 $k$ 次幂之和的整数集合是否具有零自然密度？等价地，对每个这样的 $k$，是否有 $$\\lim_{x\\to\\infty}\\frac{f_{k,k}(x)}{x}=0$$？",
+          "title": "埃尔德什与格雷厄姆关于加项数等于幂指数的幂和集合的零密度问题",
+          "value": "本问刻画加项数等于幂指数时，可表示整数在全部整数中的比例是否趋于零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 5, p. 46, opening sentence on the density of the set of diagonal power sums",
+        "path": "README.md",
+        "prior_credit": "Edmund Landau established the two-square asymptotic outside the range of this question. Trevor D. Wooley discusses the positive-density heuristic for three cubes and proves a lower bound with exponent below one.",
+        "revision": "da037073307f55324f21bd9e1d30c2778aa77e73",
+        "sha256": "5e229ebe958fe7bd3142160112bc6635de24b5b75ff88eda928b3e2be347cc1d"
+      },
+      "state": "preparing",
+      "target_digest": "189cf417e4d7b356bfc1492355a451ee7620af421f034bb8847aa5d65a997aa8"
+    }
+  }
 }
