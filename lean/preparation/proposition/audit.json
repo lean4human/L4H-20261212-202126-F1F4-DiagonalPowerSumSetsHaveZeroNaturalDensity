@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Exponent two falls outside the guard. Exponent three satisfies it.",
+      "clause": "exponent-range",
+      "conclusion": "The same exponent stays fixed throughout the eventual bound.",
+      "definitions": "Every integer strictly above two corresponds to a unique natural number.",
+      "dependencies": "The exponent bound uses the ordinary order on natural numbers.",
+      "hypotheses": "The guard is strict, so the admissible exponents begin at three.",
+      "nonvacuity": "The range includes three, four, and every larger integer.",
+      "quantifiers": "The outer universal quantifier binds each admissible exponent before the tolerance and threshold are chosen.",
+      "scope_and_credit": "The opening sentence on p. 46 of Erdős and Graham fixes this range. Their preceding page credits Landau for exponent two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries can pad any representation with fewer than m positive terms. Repeated entries such as two ones are allowed.",
+      "clause": "nonnegative-summands",
+      "conclusion": "The sum equals the represented value. Taking m equal to k uses exactly k positions.",
+      "definitions": "A function from Fin m to the naturals assigns one base to each of the m positions. The finite sum raises every entry to the common exponent.",
+      "dependencies": "Natural powers and the finite sum over Fin m construct the value for each vector.",
+      "hypotheses": "The entries are natural numbers, and the function may take the same value at several positions.",
+      "nonvacuity": "The all-zero vector represents zero, and a vector with one entry equal to one represents one for every admissible exponent.",
+      "quantifiers": "A represented value admits at least one vector of bases.",
+      "scope_and_credit": "The nonnegative-base convention follows the definition on p. 45. Wooley counts sums of positive cubes, which form a subset of the corresponding nonnegative cube sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At cutoff zero the count equals one. The positive-integer convention drops exactly that single value at every natural cutoff.",
+      "clause": "distinct-values",
+      "conclusion": "Every representable value through the cutoff contributes exactly one to the count.",
+      "definitions": "Set.ncard counts the members of a set of values. Multiple witnesses establish membership of the same value.",
+      "dependencies": "Finiteness follows from containment in the bounded natural interval, so Mathlib's Set.ncard gives its ordinary cardinality.",
+      "hypotheses": "The inclusive cutoff confines the counted set to the finite natural interval from zero through x.",
+      "nonvacuity": "The count is between one and x plus one. Permuting a vector with one entry equal to one still contributes just the value one.",
+      "quantifiers": "At every cutoff the set ranges over natural values with at least one representation.",
+      "scope_and_credit": "Page 45 defines the count of integers. Page 46 separately introduces the representation count for the Hardy–Littlewood question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For positive real cutoffs the count is the count at their integer floor. The ratio of the floor to the cutoff tends to one, so the natural-cutoff limit has the same zero-density content.",
+      "clause": "zero-density",
+      "conclusion": "Dividing and multiplying by the positive cutoff give both directions of the equivalence between the eventual strict estimate and the zero limit.",
+      "definitions": "For positive cutoffs the count divided by the cutoff is the proportion used in natural density. Normalizing by the interval size instead multiplies this proportion by a factor tending to one.",
+      "dependencies": "Real division by positive cutoffs gives the equivalence. The pinned upstream declaration expresses it with Mathlib's little-o notation at the natural at-top filter.",
+      "hypotheses": "The count is nonnegative. Raising the threshold to at least one makes the real cast of every tested cutoff positive.",
+      "nonvacuity": "The tail above any natural threshold is infinite. One fixed positive tolerance with arbitrarily late failures refutes the claim at the chosen exponent.",
+      "quantifiers": "For each fixed exponent and every positive real tolerance there exists a natural threshold that works at every natural cutoff at or above it.",
+      "scope_and_credit": "The conclusion matches p. 46 and the final E323 commentary sentence. Wooley's sublinear lower bound and the cited finite computations are compatible with a zero limit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c9f2ebcfbd37ad712188d296e32d29b2687b2b209e414cd47ab49e951d1bec0b",
+  "repository": "lean4human/L4H-20261212-202126-F1F4-DiagonalPowerSumSetsHaveZeroNaturalDensity",
+  "reviewer_operation": "site-review-JSBxqyoBAcHKtGiO2vWwx8-_HohkV5Y3x4u0qxZmadc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5 of Erdős and Graham's 1980 book defines the count on printed p. 45 and asks the diagonal little-o question for exponents above two in the opening sentence of printed p. 46, PDF page 42. The final commentary sentence of Erdős Problems 323 restates its open status. The frozen target uses the same distinct-value count as Erdos323.f and fixes the same range as erdos_323.variants.k_gt_2 in FormalConjectures/ErdosProblems/323.lean at 9bc65daced6ad17f08f3fada894af359ce75c38b. At positive cutoffs the strict eventual estimate is equivalent to convergence of the normalized count to zero. A weak little-o bound yields the strict bound by applying it at half the desired tolerance. A proof establishes the question for every admissible exponent. A refutation certifies that one such exponent has positive upper density. Landau's two-square result covers the excluded exponent. Wooley's Theorem 1.1 gives a lower bound with exponent 0.91709477 for three positive cubes, and the conditional bound on p. 74 also allows a vanishing proportion. The cited forum posts contain finite computations. These sources support the open-question registration and the background roles of the Wooley and forum references.",
+  "source_digest": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663",
+  "target_id": "proposition"
+}
