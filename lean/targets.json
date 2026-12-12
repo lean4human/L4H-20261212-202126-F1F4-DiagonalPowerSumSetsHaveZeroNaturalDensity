@@ -32,8 +32,8 @@
         "locator": "Section 5, p. 46, opening sentence on the density of the set of diagonal power sums",
         "path": "README.md",
         "prior_credit": "Edmund Landau established the two-square asymptotic outside the range of this question. Trevor D. Wooley discusses the positive-density heuristic for three cubes and proves a lower bound with exponent below one.",
-        "revision": "da037073307f55324f21bd9e1d30c2778aa77e73",
-        "sha256": "5e229ebe958fe7bd3142160112bc6635de24b5b75ff88eda928b3e2be347cc1d"
+        "revision": "946bff8d7038fc92374393f06e22298d8320c144",
+        "sha256": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663"
       },
       "state": "preparing",
       "target_digest": "189cf417e4d7b356bfc1492355a451ee7620af421f034bb8847aa5d65a997aa8"
