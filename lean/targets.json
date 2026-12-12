@@ -24,6 +24,30 @@
           "value": "本问刻画加项数等于幂指数时，可表示整数在全部整数中的比例是否趋于零。"
         }
       },
+      "review": {
+        "boundary_cases": "The least admissible exponent is three. The all-zero tuple contributes one value to the inclusive count. Taking the threshold at least one handles the cutoff zero. Removing zero from the count changes the numerator by one.",
+        "correspondence": {
+          "conclusion": "For each admissible exponent and positive real tolerance, the real-valued count is strictly less than the tolerance times the cutoff at every sufficiently large natural cutoff.",
+          "correspondence": "On the positive tail, dividing the bound by the cutoff gives the limit criterion because the count is nonnegative. Conversely, multiplying that criterion by the positive cutoff gives the target bound. The threshold may depend on the exponent and the tolerance.",
+          "definitions": "Page 45 defines the count of representable integers up to the cutoff. The target takes the cardinality of the bounded set whose members admit a vector of nonnegative bases.",
+          "hypotheses": "The exponent ranges over all integers above two. For each such exponent the number of terms equals the exponent, and the definition allows both zero and repeat bases.",
+          "reviewer": "site-review-JSBxqyoBAcHKtGiO2vWwx8-_HohkV5Y3x4u0qxZmadc",
+          "scope": "The target captures the diagonal zero-density question. The two lower-bound questions in the main text of Erdős Problems 323 concern different asymptotic assertions.",
+          "source_statement": "Erdős and Graham ask whether the diagonal count is little-o of the cutoff for exponents above two in Section 5, p. 46. The final commentary sentence of Erdős Problems 323 records the same question."
+        },
+        "dependencies": "The target uses Mathlib's finite sums, set cardinality, natural powers, and real arithmetic. The pinned Formal Conjectures file provides the corresponding little-o formulation.",
+        "domains": "The exponent, bases, represented values, and cutoffs are natural numbers. The target compares real casts of counts and cutoffs using a positive real tolerance.",
+        "evidence": {
+          "audit_sha256": "9960936190a469f5b9fd1cff3bba2e9ff4ff9b4821415e20d7a91831ba7d37ef",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c9f2ebcfbd37ad712188d296e32d29b2687b2b209e414cd47ab49e951d1bec0b"
+        },
+        "nonvacuity": "Every natural threshold has arbitrarily large cutoffs above it. A disproof requires an admissible exponent and a positive tolerance for which arbitrarily large cutoffs violate the estimate.",
+        "preparer": "site-publication-946bff8d7038fc92374393f06e22298d8320c144",
+        "reviewer": "site-review-JSBxqyoBAcHKtGiO2vWwx8-_HohkV5Y3x4u0qxZmadc",
+        "source_sha256": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663",
+        "target_digest": "189cf417e4d7b356bfc1492355a451ee7620af421f034bb8847aa5d65a997aa8"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "946bff8d7038fc92374393f06e22298d8320c144",
         "sha256": "981784a9984ed399974cfb543fc3376dfaea9973ede67c5c6ae09b3bd5bad663"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "189cf417e4d7b356bfc1492355a451ee7620af421f034bb8847aa5d65a997aa8"
     }
   }
